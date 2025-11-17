@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard </title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #f5f0ff;
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            background: #473472;
+            color: white;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+        }
+
+        .sidebar h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+
+        /* --- Main Content --- */
+        .main {
+    margin-left: 230px;
+    padding: 0;
+    width: calc(100% - 230px);
+    height: 100vh;
+}
+
+        h1 {
+            color: #4b0082;
+        }
+        iframe {
+    width: 100%;
+    height: 100vh;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <a onclick="loadPage('chooselanguage.html')">Courses</a>
+        <a onclick="loadPage('profile.html')">Profile</a>
+        <a onclick="loadPage('logout.html')">Logout</a>
+    </div>
+    <div class="main">
+    <iframe id="contentFrame" src="index.html"></iframe>
+</div>
+
+<script>
+function loadPage(page) {
+    document.getElementById("contentFrame").src = page;
+}
+</script>
+
+   
+</body>
+</html>

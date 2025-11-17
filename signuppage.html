@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up Page</title>
+<link rel="icon" type="image/png" href="logo.png">
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+
+body {
+    width:100%;
+    min-height:100vh;
+    background-image:url(1260522.jpg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.form-box {
+    width:380px;
+    padding:40px;
+    background: rgba(255,255,255,0.25);
+    border-radius:25px;
+    backdrop-filter: blur(12px);
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+h1 {
+    font-size:2.5rem;
+    color:#333;
+    margin-bottom:30px;
+}
+
+.input-group {
+    position:relative;
+    margin-bottom:25px;
+}
+
+.input-group i {
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#777;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.input-group input {
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border-radius:15px;
+    border:none;
+    background: rgba(255,255,255,0.8);
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    font-size:1rem;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input:focus {
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.submit-btn {
+    width:100%;
+    padding:15px;
+    background:#3B38A0;
+    border:none;
+    color:#fff;
+    font-size:1.1rem;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover {
+    background:#7A85C1;
+}
+
+p {
+    margin-top:15px;
+    font-size:0.9rem;
+}
+
+p a {
+    color:#4c7af0;
+    text-decoration:none;
+}
+
+p a:hover {
+    text-decoration:underline;
+}
+
+@media(max-width:400px){
+    .form-box { width:90%; padding:30px; }
+    h1 { font-size:2rem; }
+}
+</style>
+</head>
+
+<body>
+    <img src="photo.jpg" class="img-zoom">
+
+<div class="form-box">
+    <h1>Sign Up</h1>
+    <form id="signupForm" action="dashboard.html" method="post">
+
+        <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" name="email" placeholder="Email" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+        </div>
+     <form action="choocelanguage.html" method="get">
+    <input type="submit" class="submit-btn" value="Sign Up">
+</form>
+
+
+    </form>
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e){
+    e.preventDefault(); // يمنع الصفحة من إعادة التحميل
+
+    const password = this.password.value;
+    const confirmPassword = this.confirm_password.value;
+
+    if(password !== confirmPassword){
+        alert("كلمتا المرور غير متطابقتين!");
+        return;
+    }
+
+    alert("تم التسجيل بنجاح!");
+    window.location.href = "dashboard.html";
+});
+</script>
+
+</body>
+</html>
